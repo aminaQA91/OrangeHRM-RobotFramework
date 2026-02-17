@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.2 on win32)" generated="2026-02-16T12:24:16.150696" rpa="false" schemaversion="5">
+<suite id="s1" name="Ajouter employé" source="C:\Users\Utilisateur\PycharmProjects\OrangeHRM\Tests\functional\Ajouter_employé.robot">
+<test id="s1-t1" name="Ajouter Un Nouveau Employe" line="11">
+<kw name="Open App" owner="Setup_teardown">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-16T12:24:16.536561" level="INFO">Opening browser 'chrome' to base url 'https://opensource-demo.orangehrmlive.com/'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-16T12:24:16.536282" elapsed="11.156277"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-02-16T12:24:27.693557" elapsed="0.035556"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${LOGIN_LABEL}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-16T12:24:27.729325" elapsed="1.297223"/>
+</kw>
+<status status="PASS" start="2026-02-16T12:24:16.535025" elapsed="12.491648"/>
+</kw>
+<kw name="Login With Valid Credentials" owner="login_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-16T12:24:29.027702" level="INFO">Typing text 'Admin' into text field 'xpath=//input[@placeholder='Username']'.</msg>
+<arg>${USERNAME_INPUT}</arg>
+<arg>${LOGIN}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-16T12:24:29.027373" elapsed="0.090548"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-16T12:24:29.118632" level="INFO">Typing text 'admin123' into text field 'xpath=//input[@placeholder='Password']'.</msg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-16T12:24:29.118210" elapsed="0.075089"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-02-16T12:24:29.193760" level="INFO">Clicking button 'xpath=//button[normalize-space()='Login']'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-16T12:24:29.193533" elapsed="0.073876"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${DASHBOARD_LABEL}</arg>
+<arg>20s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-16T12:24:29.267711" elapsed="5.738447"/>
+</kw>
+<status status="PASS" start="2026-02-16T12:24:29.027088" elapsed="5.979231"/>
+</kw>
+<kw name="Verifier l'acces au Manu PIM" owner="dashboard_keywords">
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2026-02-16T12:24:35.007384" level="INFO">Clicking link 'xpath=//a[normalize-space()='']'.</msg>
+<arg>${PIM_MENU}</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-16T12:24:35.007199" elapsed="3.768430"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${PIM_HEADER}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-16T12:24:38.775822" elapsed="0.021613"/>
+</kw>
+<status status="PASS" start="2026-02-16T12:24:35.006891" elapsed="3.790707"/>
+</kw>
+<kw name="Ajouter Un Employé" owner="add_employee">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${BUTTON_ADD}</arg>
+<arg>60s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-16T12:24:38.798591" elapsed="4.485163"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-02-16T12:24:43.284332" level="INFO">Clicking button 'xpath=//button[normalize-space()='Add']'.</msg>
+<arg>${BUTTON_ADD}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-16T12:24:43.284038" elapsed="4.641029"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${FIRST_NAME_INPUT}</arg>
+<arg>20s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-16T12:24:47.925333" elapsed="2.124631"/>
+</kw>
+<kw name="Combine Lists" owner="Collections">
+<msg time="2026-02-16T12:24:50.050774" level="INFO">${all_prenoms} = ['Ahmed', 'Ali', 'Youssef', 'Omar', 'Amina', 'Sara', 'Lina', 'Imane', 'Rania']</msg>
+<var>${all_prenoms}</var>
+<arg>${PRENOMS_HOMME}</arg>
+<arg>${PRENOMS_FEMME}</arg>
+<doc>Combines the given ``lists`` together and returns the result.</doc>
+<status status="PASS" start="2026-02-16T12:24:50.050159" elapsed="0.000672"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-02-16T12:24:50.051789" level="INFO">${firstName} = Imane</msg>
+<var>${firstName}</var>
+<arg>random.choice(${all_prenoms})</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-02-16T12:24:50.051099" elapsed="0.000726"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-16T12:24:50.052338" level="INFO">Typing text 'Imane' into text field 'xpath=//input[@name='firstName']'.</msg>
+<arg>${FIRST_NAME_INPUT}</arg>
+<arg>${firstName}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-16T12:24:50.052032" elapsed="0.125202"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-02-16T12:24:50.178838" level="INFO">${middleName} = RF</msg>
+<var>${middleName}</var>
+<arg>random.choice($MIDDLE_NAME)</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-02-16T12:24:50.177831" elapsed="0.001065"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-16T12:24:50.179523" level="INFO">Typing text 'RF' into text field 'xpath=//input[@name='middleName']'.</msg>
+<arg>${MIDDLE_NAME_INPUT}</arg>
+<arg>${middleName}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-16T12:24:50.179179" elapsed="0.100551"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-02-16T12:24:50.280601" level="INFO">${lastName} = Amrani</msg>
+<var>${lastName}</var>
+<arg>random.choice($NOMS)</arg>
+<arg>random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-02-16T12:24:50.279978" elapsed="0.000680"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-16T12:24:50.281255" level="INFO">Typing text 'Amrani' into text field 'xpath=//input[@name='lastName']'.</msg>
+<arg>${LAST_NAME_INPUT}</arg>
+<arg>${lastName}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-16T12:24:50.280902" elapsed="0.077110"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${BUTTON_SAVE}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-02-16T12:24:50.358341" elapsed="0.282926"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-02-16T12:24:50.641896" level="INFO">Clicking button 'xpath=//button[@type='submit' and contains(.,'Save')]'.</msg>
+<msg time="2026-02-16T12:24:51.924083" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-02-16T12:24:51.924329" level="FAIL">ElementClickInterceptedException: Message: element click intercepted: Element &lt;button data-v-10d463b7="" data-v-304890b0="" type="submit" class="oxd-button oxd-button--medium oxd-button--secondary orangehrm-left-space"&gt;...&lt;/button&gt; is not clickable at point (1787, 493). Other element would receive the click: &lt;div data-v-d5bfe35b="" class="oxd-form-loader"&gt;...&lt;/div&gt;
+  (Session info: chrome=144.0.7559.133); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff611b2f3d5
+	0x7ff611b2f430
+	0x7ff6118d10bd
+	0x7ff611934885
+	0x7ff611931f9a
+	0x7ff61192ee25
+	0x7ff61192dcc7
+	0x7ff61191eee6
+	0x7ff61195589a
+	0x7ff61191e766
+	0x7ff611979d08
+	0x7ff61191cb0c
+	0x7ff61191da53
+	0x7ff611e0b470
+	0x7ff611e0586d
+	0x7ff611e2621a
+	0x7ff611b4b235
+	0x7ff611b53a5c
+	0x7ff611b38844
+	0x7ff611b389f6
+	0x7ff611b1eb87
+	0x7ff8b92ce8d7
+	0x7ff8ba64c40c
+</msg>
+<arg>${BUTTON_SAVE}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="FAIL" start="2026-02-16T12:24:50.641577" elapsed="1.297223">ElementClickInterceptedException: Message: element click intercepted: Element &lt;button data-v-10d463b7="" data-v-304890b0="" type="submit" class="oxd-button oxd-button--medium oxd-button--secondary orangehrm-left-space"&gt;...&lt;/button&gt; is not clickable at point (1787, 493). Other element would receive the click: &lt;div data-v-d5bfe35b="" class="oxd-form-loader"&gt;...&lt;/div&gt;
+  (Session info: chrome=144.0.7559.133); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff611b2f3d5
+	0x7ff611b2f430
+	0x7ff6118d10bd
+	0x7ff611934885
+	0x7ff611931f9a
+	0x7ff61192ee25
+	0x7ff61192dcc7
+	0x7ff61191eee6
+	0x7ff61195589a
+	0x7ff61191e766
+	0x7ff611979d08
+	0x7ff61191cb0c
+	0x7ff61191da53
+	0x7ff611e0b470
+	0x7ff611e0586d
+	0x7ff611e2621a
+	0x7ff611b4b235
+	0x7ff611b53a5c
+	0x7ff611b38844
+	0x7ff611b389f6
+	0x7ff611b1eb87
+	0x7ff8b92ce8d7
+	0x7ff8ba64c40c
+</status>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${NEXT_PAGE}</arg>
+<arg>60s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-02-16T12:24:51.939188" elapsed="0.000102"/>
+</kw>
+<status status="FAIL" start="2026-02-16T12:24:38.798152" elapsed="13.141470">ElementClickInterceptedException: Message: element click intercepted: Element &lt;button data-v-10d463b7="" data-v-304890b0="" type="submit" class="oxd-button oxd-button--medium oxd-button--secondary orangehrm-left-space"&gt;...&lt;/button&gt; is not clickable at point (1787, 493). Other element would receive the click: &lt;div data-v-d5bfe35b="" class="oxd-form-loader"&gt;...&lt;/div&gt;
+  (Session info: chrome=144.0.7559.133); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff611b2f3d5
+	0x7ff611b2f430
+	0x7ff6118d10bd
+	0x7ff611934885
+	0x7ff611931f9a
+	0x7ff61192ee25
+	0x7ff61192dcc7
+	0x7ff61191eee6
+	0x7ff61195589a
+	0x7ff61191e766
+	0x7ff611979d08
+	0x7ff61191cb0c
+	0x7ff61191da53
+	0x7ff611e0b470
+	0x7ff611e0586d
+	0x7ff611e2621a
+	0x7ff611b4b235
+	0x7ff611b53a5c
+	0x7ff611b38844
+	0x7ff611b389f6
+	0x7ff611b1eb87
+	0x7ff8b92ce8d7
+	0x7ff8ba64c40c
+</status>
+</kw>
+<kw name="Ajouter Les Détails Personnel D'un Employé" owner="add_personal_details">
+<status status="NOT RUN" start="2026-02-16T12:24:51.940872" elapsed="0.000119"/>
+</kw>
+<doc>ce test vérifier l'ajout d'un employé</doc>
+<tag>test fonctionnel</tag>
+<status status="FAIL" start="2026-02-16T12:24:16.534133" elapsed="35.407368">ElementClickInterceptedException: Message: element click intercepted: Element &lt;button data-v-10d463b7="" data-v-304890b0="" type="submit" class="oxd-button oxd-button--medium oxd-button--secondary orangehrm-left-space"&gt;...&lt;/button&gt; is not clickable at point (1787, 493). Other element would receive the click: &lt;div data-v-d5bfe35b="" class="oxd-form-loader"&gt;...&lt;/div&gt;
+  (Session info: chrome=144.0.7559.133); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff611b2f3d5
+	0x7ff611b2f430
+	0x7ff6118d10bd
+	0x7ff611934885
+	0x7ff611931f9a
+	0x7ff61192ee25
+	0x7ff61192dcc7
+	0x7ff61191eee6
+	0x7ff61195589a
+	0x7ff61191e766
+	0x7ff611979d08
+	0x7ff61191cb0c
+	0x7ff61191da53
+	0x7ff611e0b470
+	0x7ff611e0586d
+	0x7ff611e2621a
+	0x7ff611b4b235
+	0x7ff611b53a5c
+	0x7ff611b38844
+	0x7ff611b389f6
+	0x7ff611b1eb87
+	0x7ff8b92ce8d7
+	0x7ff8ba64c40c
+</status>
+</test>
+<status status="FAIL" start="2026-02-16T12:24:16.152593" elapsed="35.790582"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="1" skip="0">test fonctionnel</stat>
+</tag>
+<suite>
+<stat name="Ajouter employé" id="s1" pass="0" fail="1" skip="0">Ajouter employé</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
