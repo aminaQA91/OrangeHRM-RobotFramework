@@ -9,7 +9,7 @@ Resource      ../variables/middleName.robot
 
 *** Keywords ***
 Ajouter Un Employé
-
+# test commit by amina
     Wait Until Element Is Visible    ${BUTTON_ADD}    60s
     Click Button    ${BUTTON_ADD}
 
